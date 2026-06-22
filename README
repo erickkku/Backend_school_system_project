@@ -1,0 +1,67 @@
+I have the SQL code that I wrote in phpmyadmin in the file called - SETUP_DATABASE.sql
+Also in the JAVA code in some places I wrote comments so its easier for me and you to understand the code.
+
+ADMIN:    can access everything
+TEACHER:  can access teachers/*, students/*, subjects/*, grades/*
+          can ADD and EDIT grades (only their own)
+STUDENT:  can view teachers, students, subjects
+          can see their own grades and averages (/my-grades, /averages/my)
+          CANNOT add or edit grades
+
+
+
+here is some postman codes
+
+
+Register an ADMIN:
+POST http://localhost:8080/api/auth/register
+Body (raw JSON):
+{
+  "firstName": "Admin",
+  "lastName": "User",
+  "email": "admin@school.com",
+  "password": "pass123",
+  "role": "ADMIN"
+}
+
+Register a TEACHER:
+POST http://localhost:8080/api/auth/register
+Body:
+{
+  "firstName": "George",
+  "lastName": "Smith",
+  "email": "george@school.com",
+  "password": "pass123",
+  "role": "TEACHER",
+  "phone": "555-0001",
+  "specialization": "Mathematics"
+}
+Register a STUDENT:
+POST http://localhost:8080/api/auth/register
+Body:
+{
+  "firstName": "Anna",
+  "lastName": "Johnson",
+  "email": "anna@school.com",
+  "password": "pass123",
+  "role": "STUDENT",
+  "phone": "555-0002",
+  "className": "10A"
+}
+POST http://localhost:8080/api/auth/login
+Body:
+{
+  "email": "george@school.com",
+  "password": "pass123"
+}
+GET all teachers:
+GET http://localhost:8080/api/teachers/all
+Auth: Bearer {teacher or admin token}
+
+GET one teacher:
+GET http://localhost:8080/api/teachers/1
+Auth: Bearer {token}
+
+GET my own teacher profile:
+GET http://localhost:8080/api/teachers/me
+Auth: Bearer {teacher token}
